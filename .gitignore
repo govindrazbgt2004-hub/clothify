@@ -1,0 +1,23 @@
+# Compiled Java & Maven Build Output
+target/
+*.class
+*.war
+*.ear
+
+# Local Maven Cache
+.m2/
+
+# Tooling / IDE Artifacts
+.github/modernize/
+.vscode/
+.idea/
+*.iml
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log
+
+# Environment Secrets
+.env*
+!.env.example

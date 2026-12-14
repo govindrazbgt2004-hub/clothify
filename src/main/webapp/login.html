@@ -1,0 +1,466 @@
+<!--
+  ============================================================
+  Clothify - Login Page
+  ============================================================
+  Phase 3 Requirements Covered:
+    1. HTML form with proper structure (action="login", method="POST")
+    2. CSS styling — clean, modern, minimal dark theme
+    3. JavaScript validation:
+       - Empty field checks
+       - Username minimum 3 characters
+       - Password minimum 6 characters
+    4. JSON representation of user data (payload preview on valid submit)
+    5. URL parameter feedback (?error=..., ?loggedOut=true)
+  ============================================================
+  Candidate: GOVIND KUMAR | Reg. No: 26MCAD17
+  ============================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login — Clothify</title>
+  <style>
+    /* ── Reset & Base ─────────────────────────────────── */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+                   Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', sans-serif;
+      background-color: #0f172a;
+      color: #f1f5f9;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      line-height: 1.5;
+    }
+
+    /* ── Card ─────────────────────────────────────────── */
+    .card {
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 16px;
+      width: 100%;
+      max-width: 420px;
+      padding: 40px 32px 32px;
+      box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35),
+                  0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    /* ── Branding ─────────────────────────────────────── */
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      background-color: #f59e0b;
+      color: #000;
+      font-weight: 800;
+      font-size: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      color: #f1f5f9;
+    }
+
+    .card-subtitle {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+
+    /* ── Alerts ────────────────────────────────────────── */
+    .alert {
+      display: none;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .alert-error {
+      background-color: rgba(248, 113, 113, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.3);
+      color: #f87171;
+    }
+
+    .alert-success {
+      background-color: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      color: #34d399;
+    }
+
+    .alert.visible {
+      display: block;
+    }
+
+    /* ── Form ──────────────────────────────────────────── */
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #f1f5f9;
+      margin-bottom: 6px;
+    }
+
+    .form-group input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 15px;
+      font-family: inherit;
+      color: #f1f5f9;
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .form-group input::placeholder {
+      color: #64748b;
+    }
+
+    .form-group input:focus {
+      border-color: #f59e0b;
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+    }
+
+    .form-group input.input-error {
+      border-color: #f87171;
+      box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.12);
+    }
+
+    .field-error {
+      font-size: 13px;
+      color: #f87171;
+      margin-top: 5px;
+      display: none;
+    }
+
+    .field-error.visible {
+      display: block;
+    }
+
+    /* ── Button ────────────────────────────────────────── */
+    .btn-submit {
+      width: 100%;
+      padding: 13px 20px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      color: #000;
+      background-color: #f59e0b;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.1s ease;
+      margin-top: 4px;
+    }
+
+    .btn-submit:hover {
+      background-color: #d97706;
+    }
+
+    .btn-submit:active {
+      transform: scale(0.985);
+    }
+
+    /* ── Links ─────────────────────────────────────────── */
+    .form-footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 14px;
+      color: #94a3b8;
+    }
+
+    .form-footer a {
+      color: #f59e0b;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .form-footer a:hover {
+      color: #d97706;
+      text-decoration: underline;
+    }
+
+    /* ── JSON Preview (Phase 3) ────────────────────────── */
+    .json-preview {
+      display: none;
+      margin-top: 20px;
+      background-color: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .json-preview.visible {
+      display: block;
+    }
+
+    .json-preview-title {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #94a3b8;
+      margin-bottom: 8px;
+    }
+
+    .json-preview pre {
+      font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+      font-size: 13px;
+      color: #34d399;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    /* ── Page Footer ──────────────────────────────────── */
+    .page-footer {
+      margin-top: 32px;
+      font-size: 12px;
+      color: #475569;
+      text-align: center;
+      letter-spacing: 0.2px;
+    }
+
+    /* ── Responsive ───────────────────────────────────── */
+    @media (max-width: 480px) {
+      .card {
+        padding: 32px 20px 24px;
+      }
+
+      .brand-name {
+        font-size: 22px;
+      }
+
+      .brand-badge {
+        width: 36px;
+        height: 36px;
+        font-size: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <div style="text-align: center; margin-bottom: 16px;">
+      <a href="index.html" style="color: #f59e0b; font-size: 13px; font-weight: 600; text-decoration: none;">&larr; Back to Storefront</a>
+    </div>
+
+    <!-- Branding -->
+    <div class="brand">
+      <div class="brand-badge">C</div>
+      <div class="brand-name">Clothify</div>
+    </div>
+    <p class="card-subtitle">Sign in to your account</p>
+
+    <!-- URL-parameter alerts -->
+    <div id="alertError" class="alert alert-error"></div>
+    <div id="alertSuccess" class="alert alert-success"></div>
+
+    <!-- Login Form -->
+    <form id="loginForm" action="login" method="POST" novalidate>
+      <!-- Username / Email -->
+      <div class="form-group">
+        <label for="username">Username or Email</label>
+        <input
+          type="text"
+          id="username"
+          name="username"
+          placeholder="Enter your username or email"
+          autocomplete="username"
+        >
+        <div id="usernameError" class="field-error"></div>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input
+          type="password"
+          id="password"
+          name="password"
+          placeholder="Enter your password"
+          autocomplete="current-password"
+        >
+        <div id="passwordError" class="field-error"></div>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" class="btn-submit">Sign In</button>
+    </form>
+
+    <!-- Quick Demo Accounts -->
+    <div style="margin-top: 16px; padding: 12px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; font-size: 12px;">
+      <div style="color: #94a3b8; font-weight: 600; margin-bottom: 6px;">⚡ Quick Fill Demo Accounts:</div>
+      <div style="display: flex; gap: 8px;">
+        <button type="button" onclick="fillDemo('govind_kumar', 'Password@123')" style="background: rgba(245, 158, 11, 0.2); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.4); padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer;">Govind (Admin &bull; 26MCAD17)</button>
+        <button type="button" onclick="fillDemo('aarav_sharma', 'Clothify2026')" style="background: #334155; color: #f1f5f9; padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: 600; cursor: pointer; border: none;">Aarav (Customer)</button>
+      </div>
+    </div>
+
+    <!-- JSON Payload Preview (Phase 3) -->
+    <div id="jsonPreview" class="json-preview">
+      <div class="json-preview-title">JSON Payload Preview</div>
+      <pre id="jsonContent"></pre>
+    </div>
+
+    <!-- Register link -->
+    <div class="form-footer">
+      Don't have an account? <a href="register.html">Create one</a>
+    </div>
+  </div>
+
+  <!-- Page footer -->
+  <div class="page-footer">
+    Candidate: GOVIND KUMAR &nbsp;|&nbsp; Reg. No: 26MCAD17
+  </div>
+
+  <script>
+    /* ==========================================================
+       JavaScript Validation & JSON Preview — Phase 3
+       ========================================================== */
+    (function () {
+      'use strict';
+
+      // ── DOM references ──────────────────────────────────
+      var form           = document.getElementById('loginForm');
+      var usernameInput  = document.getElementById('username');
+      var passwordInput  = document.getElementById('password');
+      var usernameError  = document.getElementById('usernameError');
+      var passwordError  = document.getElementById('passwordError');
+      var jsonPreview    = document.getElementById('jsonPreview');
+      var jsonContent    = document.getElementById('jsonContent');
+      var alertError     = document.getElementById('alertError');
+      var alertSuccess   = document.getElementById('alertSuccess');
+
+      // ── URL parameter feedback ──────────────────────────
+      var params = new URLSearchParams(window.location.search);
+
+      if (params.get('error')) {
+        alertError.textContent = decodeURIComponent(params.get('error'));
+        alertError.classList.add('visible');
+      }
+
+      if (params.get('loggedOut') === 'true') {
+        alertSuccess.textContent = 'You have been logged out successfully.';
+        alertSuccess.classList.add('visible');
+      }
+
+      // ── Helper: show / clear field error ────────────────
+      function showError(input, errorEl, message) {
+        errorEl.textContent = message;
+        errorEl.classList.add('visible');
+        input.classList.add('input-error');
+      }
+
+      function clearError(input, errorEl) {
+        errorEl.textContent = '';
+        errorEl.classList.remove('visible');
+        input.classList.remove('input-error');
+      }
+
+      // ── Clear errors on input ───────────────────────────
+      usernameInput.addEventListener('input', function () {
+        clearError(usernameInput, usernameError);
+        jsonPreview.classList.remove('visible');
+      });
+
+      passwordInput.addEventListener('input', function () {
+        clearError(passwordInput, passwordError);
+        jsonPreview.classList.remove('visible');
+      });
+
+      // ── Form submit handler ─────────────────────────────
+      window.fillDemo = function(u, p) {
+        usernameInput.value = u;
+        passwordInput.value = p;
+        clearError(usernameInput, usernameError);
+        clearError(passwordInput, passwordError);
+      };
+
+      form.addEventListener('submit', function (e) {
+        var isValid = true;
+        var username = usernameInput.value.trim();
+        var password = passwordInput.value;
+
+        // Clear previous errors
+        clearError(usernameInput, usernameError);
+        clearError(passwordInput, passwordError);
+        jsonPreview.classList.remove('visible');
+
+        // Validate username
+        if (username === '') {
+          showError(usernameInput, usernameError, 'Username or email is required.');
+          isValid = false;
+        } else if (username.length < 3) {
+          showError(usernameInput, usernameError, 'Username must be at least 3 characters.');
+          isValid = false;
+        }
+
+        // Validate password
+        if (password === '') {
+          showError(passwordInput, passwordError, 'Password is required.');
+          isValid = false;
+        } else if (password.length < 6) {
+          showError(passwordInput, passwordError, 'Password must be at least 6 characters.');
+          isValid = false;
+        }
+
+        if (!isValid) {
+          e.preventDefault();
+          return;
+        }
+
+        // ── Phase 3: JSON payload preview ───────────────
+        e.preventDefault();
+
+        var payload = {
+          username: username,
+          password: password,
+          timestamp: new Date().toISOString()
+        };
+
+        jsonContent.textContent = JSON.stringify(payload, null, 2);
+        jsonPreview.classList.add('visible');
+
+        // Auto-submit after a short delay so user can see the JSON
+        setTimeout(function () {
+          form.submit();
+        }, 1500);
+      });
+    })();
+  </script>
+
+</body>
+</html>

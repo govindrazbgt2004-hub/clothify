@@ -1,0 +1,1727 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Clothify &mdash; Premium Apparel &amp; Clothes Ordering System</title>
+  <meta name="description" content="Clothify Clothes Ordering System by GOVIND KUMAR (Reg. No: 26MCAD17). Academic Project - Phases 1 to 4 Full-Stack Implementation.">
+  <style>
+    /* ── Reset & CSS Variables ────────────────────────── */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg-main: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-hover: #24344d;
+      --border: #334155;
+      --border-focus: #f59e0b;
+      --amber: #f59e0b;
+      --amber-hover: #d97706;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --text-dim: #64748b;
+      --red: #f87171;
+      --green: #34d399;
+      --blue: #60a5fa;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+      display: flex;
+      flex-direction: column;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      outline: none;
+      background: none;
+    }
+
+    /* ── Top Academic Banner ─────────────────────────── */
+    .top-bar {
+      background-color: #020617;
+      border-bottom: 1px solid #1e293b;
+      padding: 8px 24px;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .top-bar-badge {
+      background: var(--amber);
+      color: #000;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      letter-spacing: 0.5px;
+    }
+
+    .top-bar-text {
+      color: var(--text-muted);
+    }
+
+    .top-bar-text strong {
+      color: var(--amber);
+    }
+
+    .top-bar-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .phase-pill-btn {
+      color: var(--amber);
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      border-radius: 6px;
+      font-size: 11px;
+      background: rgba(245, 158, 11, 0.1);
+      transition: all 0.2s;
+    }
+
+    .phase-pill-btn:hover {
+      background: var(--amber);
+      color: #000;
+    }
+
+    /* ── Main Header Navbar ───────────────────────────── */
+    header.main-header {
+      background: rgba(30, 41, 59, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 14px 24px;
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      background: var(--amber);
+      color: #000;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .nav-sections {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+
+    .nav-btn:hover, .nav-btn.active {
+      color: #fff;
+      background: #334155;
+    }
+
+    .nav-btn.active {
+      color: var(--amber);
+      background: rgba(245, 158, 11, 0.15);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-box input {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 8px 12px 8px 32px;
+      border-radius: 8px;
+      font-size: 13px;
+      width: 200px;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .search-box input:focus {
+      width: 260px;
+      border-color: var(--amber);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-dim);
+      font-size: 13px;
+      pointer-events: none;
+    }
+
+    .btn-cart {
+      background: var(--amber);
+      color: #000;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s;
+    }
+
+    .btn-cart:hover {
+      background: var(--amber-hover);
+    }
+
+    .cart-badge {
+      background: #000;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+
+    .btn-auth-link {
+      background: #334155;
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-auth-link:hover {
+      background: #475569;
+    }
+
+    /* ── Hero Banner ─────────────────────────────────── */
+    .hero {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 48px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 40px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.15;
+      margin-bottom: 16px;
+      color: #fff;
+    }
+
+    .hero h1 span {
+      color: var(--amber);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 16px;
+      max-width: 580px;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 900px) {
+      .hero-actions {
+        justify-content: center;
+      }
+    }
+
+    .btn-hero-primary {
+      background: var(--amber);
+      color: #000;
+      font-weight: 700;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+
+    .btn-hero-primary:hover {
+      background: var(--amber-hover);
+    }
+
+    .btn-hero-secondary {
+      background: #334155;
+      color: #fff;
+      font-weight: 600;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      border: 1px solid #475569;
+      transition: background 0.2s;
+    }
+
+    .btn-hero-secondary:hover {
+      background: #475569;
+    }
+
+    .hero-features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .hero-card {
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-card-icon {
+      width: 40px;
+      height: 40px;
+      background: rgba(245, 158, 11, 0.15);
+      color: var(--amber);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .hero-card h4 {
+      font-size: 14px;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+
+    .hero-card p {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* ── Main Catalog Container ───────────────────────── */
+    main.catalog-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+      flex: 1;
+      width: 100%;
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .category-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .pill-btn {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--amber);
+      color: #fff;
+    }
+
+    .pill-btn.active {
+      background: var(--amber);
+      border-color: var(--amber);
+      color: #000;
+    }
+
+    .sort-control {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .sort-select {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    /* ── Product Grid ─────────────────────────────────── */
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: #475569;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+    }
+
+    .product-image-wrap {
+      position: relative;
+      width: 100%;
+      height: 280px;
+      background: #020617;
+      overflow: hidden;
+    }
+
+    .product-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .product-card:hover .product-image-wrap img {
+      transform: scale(1.05);
+    }
+
+    .product-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      color: var(--amber);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .product-wish-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 32px;
+      height: 32px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    .product-wish-btn:hover {
+      color: var(--red);
+      transform: scale(1.1);
+    }
+
+    .product-details {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-category {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--amber);
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+    }
+
+    .product-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .product-rating {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--amber);
+      margin-bottom: 12px;
+    }
+
+    .product-rating span.reviews {
+      color: var(--text-dim);
+    }
+
+    .product-price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .price-current {
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .price-original {
+      font-size: 13px;
+      color: var(--text-dim);
+      text-decoration: line-through;
+    }
+
+    .price-discount {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .size-selector {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .size-btn {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .size-btn:hover, .size-btn.active {
+      border-color: var(--amber);
+      color: #fff;
+    }
+
+    .size-btn.active {
+      background: rgba(245, 158, 11, 0.2);
+      color: var(--amber);
+    }
+
+    .product-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-add-cart {
+      flex: 1;
+      background: var(--amber);
+      color: #000;
+      font-weight: 700;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      text-align: center;
+      transition: background 0.2s;
+    }
+
+    .btn-add-cart:hover {
+      background: var(--amber-hover);
+    }
+
+    .btn-quick-view {
+      padding: 10px 14px;
+      background: #334155;
+      color: var(--text-main);
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .btn-quick-view:hover {
+      background: #475569;
+    }
+
+    /* ── Slide-out Cart Drawer ────────────────────────── */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 100;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .drawer-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cart-drawer {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: 400px;
+      max-width: 90vw;
+      height: 100vh;
+      background: var(--bg-card);
+      border-left: 1px solid var(--border);
+      z-index: 101;
+      display: flex;
+      flex-direction: column;
+      box-shadow: -8px 0 32px rgba(0, 0, 0, 0.6);
+      transition: right 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .cart-drawer.open {
+      right: 0;
+    }
+
+    .drawer-header {
+      padding: 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-header h3 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .drawer-close-btn {
+      color: var(--text-muted);
+      font-size: 20px;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .drawer-close-btn:hover {
+      color: #fff;
+      background: #334155;
+    }
+
+    .drawer-items {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .cart-item {
+      display: flex;
+      gap: 12px;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .cart-item-img {
+      width: 64px;
+      height: 74px;
+      border-radius: 6px;
+      object-fit: cover;
+      background: #020617;
+    }
+
+    .cart-item-info {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cart-item-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+
+    .cart-item-size {
+      font-size: 11px;
+      color: var(--amber);
+      margin-bottom: 6px;
+    }
+
+    .cart-item-price {
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      margin-top: auto;
+    }
+
+    .cart-item-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 6px;
+    }
+
+    .qty-stepper {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #1e293b;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 6px;
+      font-size: 12px;
+    }
+
+    .qty-btn {
+      color: var(--text-muted);
+      font-weight: 700;
+      padding: 2px 4px;
+    }
+
+    .qty-btn:hover {
+      color: #fff;
+    }
+
+    .cart-item-remove {
+      color: var(--red);
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .cart-empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+    }
+
+    .cart-empty-icon {
+      font-size: 40px;
+      margin-bottom: 12px;
+      color: var(--text-dim);
+    }
+
+    .drawer-footer {
+      border-top: 1px solid var(--border);
+      padding: 20px;
+      background: #0b1120;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .summary-row.total-row {
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      margin-top: 8px;
+      margin-bottom: 16px;
+    }
+
+    .btn-checkout {
+      width: 100%;
+      background: var(--amber);
+      color: #000;
+      font-weight: 800;
+      padding: 14px;
+      border-radius: 8px;
+      font-size: 14px;
+      text-align: center;
+      transition: background 0.2s;
+    }
+
+    .btn-checkout:hover {
+      background: var(--amber-hover);
+    }
+
+    /* ── Modals: Checkout & Academic Phases ──────────── */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 600px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      color: var(--text-muted);
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      color: #fff;
+    }
+
+    .modal-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .modal-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    /* Checkout steps */
+    .checkout-form-group {
+      margin-bottom: 14px;
+    }
+
+    .checkout-form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .checkout-form-group input, .checkout-form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .checkout-form-group input:focus {
+      border-color: var(--amber);
+    }
+
+    /* Phase cards in modal */
+    .phase-badge-card {
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+
+    .phase-badge-card h4 {
+      font-size: 14px;
+      color: var(--amber);
+      margin-bottom: 4px;
+    }
+
+    .phase-badge-card p {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .phase-badge-card code {
+      font-family: monospace;
+      color: var(--blue);
+      background: #020617;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 11px;
+    }
+
+    /* ── Footer ──────────────────────────────────────── */
+    footer.main-footer {
+      background: #020617;
+      border-top: 1px solid var(--border);
+      padding: 40px 24px;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-meta strong {
+      color: var(--amber);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 16px;
+    }
+
+    .footer-links a:hover {
+      color: var(--amber);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Academic Metadata Bar -->
+  <div class="top-bar">
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <span class="top-bar-badge">ACADEMIC PROJECT</span>
+      <span class="top-bar-text">Candidate: <strong>GOVIND KUMAR</strong> | Reg. No: <strong>26MCAD17</strong> | Clothify Clothes Ordering System</span>
+    </div>
+    <div class="top-bar-actions">
+      <button class="phase-pill-btn" onclick="openPhaseModal()">
+        &#10022; Academic Phases (1 &ndash; 4)
+      </button>
+      <a href="login.html" class="top-bar-text" style="color: var(--amber); font-weight: 600;">Sign In (Servlets) &rarr;</a>
+    </div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header class="main-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-badge">C</div>
+        <span>Clothify</span>
+      </div>
+
+      <nav class="nav-sections">
+        <button class="nav-btn active" onclick="filterSection('all', this)">All</button>
+        <button class="nav-btn" onclick="filterSection('men', this)">Men's Wear</button>
+        <button class="nav-btn" onclick="filterSection('women', this)">Women's Wear</button>
+        <button class="nav-btn" onclick="filterSection('kids', this)">Kids' Fashion</button>
+      </nav>
+
+      <div class="header-right">
+        <div class="search-box">
+          <span class="search-icon">&#128269;</span>
+          <input type="text" id="searchInput" placeholder="Search apparel..." oninput="handleSearch(this.value)">
+        </div>
+
+        <button class="btn-cart" onclick="toggleCartDrawer()">
+          <span>&#128722; Cart</span>
+          <span class="cart-badge" id="cartCountBadge">0</span>
+        </button>
+
+        <a href="login.html" class="btn-auth-link" title="Sign In or Register with Java Servlets">
+          <span>&#128100; Sign In</span>
+        </a>
+
+        <a href="dashboard.jsp" class="btn-auth-link" title="View Protected Dashboard">
+          <span>&#128274; Dashboard</span>
+        </a>
+
+        <a href="admin.html" class="btn-auth-link" title="Administrator Control Console (26MCAD17)" style="border-color: rgba(245, 158, 11, 0.4); color: #f59e0b;">
+          <span>&#128737; Admin Panel</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Editorial Banner -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <span class="hero-tag">New Season 2026 Collection</span>
+        <h1>Curated Style for <span>Every Occasion</span></h1>
+        <p>
+          Experience handcrafted garments from Men's Formal &amp; Casual Shirts to Women's Ethnic Silk Kurtas and Everyday Kids' Fashion &mdash; priced transparently in Indian Rupees (₹).
+        </p>
+        <div class="hero-actions">
+          <button class="btn-hero-primary" onclick="filterSection('men')">Shop Men's Wear</button>
+          <button class="btn-hero-secondary" onclick="filterSection('women')">Explore Women's Wear</button>
+          <button class="btn-hero-secondary" onclick="filterSection('kids')">Kids' Collection</button>
+        </div>
+      </div>
+      <div class="hero-features">
+        <div class="hero-card">
+          <div class="hero-card-icon">&#10003;</div>
+          <div>
+            <h4>100% Pure Cotton</h4>
+            <p>Breathable, pre-shrunk fabrics</p>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon">&#9889;</div>
+          <div>
+            <h4>Fast Delivery</h4>
+            <p>Free dispatch on orders &gt; ₹999</p>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon">&#128274;</div>
+          <div>
+            <h4>Secure HttpSession</h4>
+            <p>Protected by Servlet Filter</p>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-icon">&#128179;</div>
+          <div>
+            <h4>Multi-Option Payment</h4>
+            <p>UPI, Cards &amp; Cash on Delivery</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Storefront Catalog -->
+  <main class="catalog-container">
+    <div class="filter-bar">
+      <div class="category-pills" id="categoryPills">
+        <button class="pill-btn active" onclick="filterCategory('all', this)">All Categories</button>
+        <button class="pill-btn" onclick="filterCategory('shirts', this)">Shirts</button>
+        <button class="pill-btn" onclick="filterCategory('suits', this)">Blazers &amp; Suits</button>
+        <button class="pill-btn" onclick="filterCategory('ethnic', this)">Ethnic &amp; Fusion</button>
+        <button class="pill-btn" onclick="filterCategory('denim', this)">Denim</button>
+        <button class="pill-btn" onclick="filterCategory('kids', this)">Kids</button>
+      </div>
+
+      <div class="sort-control">
+        <label for="sortSelect">Sort By:</label>
+        <select id="sortSelect" class="sort-select" onchange="handleSort(this.value)">
+          <option value="featured">Featured Collection</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Highest Rated</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Product Grid -->
+    <div class="product-grid" id="productGrid">
+      <!-- Products will be dynamically populated by JavaScript -->
+    </div>
+  </main>
+
+  <!-- Slide-out Cart Drawer -->
+  <div class="drawer-overlay" id="drawerOverlay" onclick="toggleCartDrawer()"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h3>Your Shopping Cart</h3>
+      <button class="drawer-close-btn" onclick="toggleCartDrawer()">&times;</button>
+    </div>
+
+    <div class="drawer-items" id="cartItemsList">
+      <!-- Populated dynamically -->
+    </div>
+
+    <div class="drawer-footer">
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">₹0</span>
+      </div>
+      <div class="summary-row">
+        <span>Delivery Fee</span>
+        <span id="cartDelivery">FREE</span>
+      </div>
+      <div class="summary-row">
+        <span>GST (5%)</span>
+        <span id="cartTax">₹0</span>
+      </div>
+      <div class="summary-row total-row">
+        <span>Total Amount</span>
+        <span id="cartTotal">₹0</span>
+      </div>
+      <button class="btn-checkout" onclick="openCheckoutModal()">Proceed to Checkout &rarr;</button>
+    </div>
+  </aside>
+
+  <!-- Checkout Modal -->
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal-card">
+      <span class="modal-close" onclick="closeCheckoutModal()">&times;</span>
+      <h2 class="modal-title">Complete Your Order</h2>
+      <p class="modal-subtitle">Candidate: GOVIND KUMAR (26MCAD17) &bull; Clothes Ordering Demo</p>
+
+      <form id="checkoutForm" onsubmit="handlePlaceOrder(event)">
+        <div class="checkout-form-group">
+          <label>Full Name</label>
+          <input type="text" id="custName" value="Govind Kumar" required>
+        </div>
+        <div class="checkout-form-group">
+          <label>Delivery Address</label>
+          <input type="text" id="custAddress" value="Flat 402, Royal Residency, Outer Ring Rd" required>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+          <div class="checkout-form-group">
+            <label>City</label>
+            <input type="text" id="custCity" value="Bengaluru" required>
+          </div>
+          <div class="checkout-form-group">
+            <label>PIN Code (6 Digits)</label>
+            <input type="text" id="custPin" value="560100" required>
+          </div>
+        </div>
+        <div class="checkout-form-group">
+          <label>Phone Number</label>
+          <input type="tel" id="custPhone" value="+91 98765 43210" required>
+        </div>
+        <div class="checkout-form-group">
+          <label>Payment Method</label>
+          <select id="custPayment">
+            <option value="upi">UPI / Instant QR Payment</option>
+            <option value="card">Credit / Debit Card</option>
+            <option value="netbanking">Net Banking</option>
+            <option value="cod">Cash on Delivery</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn-checkout" style="margin-top: 16px;">Place Order Now (₹<span id="checkoutTotalAmount">0</span>)</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Academic Phases Informational Modal -->
+  <div class="modal-backdrop" id="phaseModal">
+    <div class="modal-card">
+      <span class="modal-close" onclick="closePhaseModal()">&times;</span>
+      <h2 class="modal-title">Academic Project Phase Architecture</h2>
+      <p class="modal-subtitle">Candidate: <strong>GOVIND KUMAR</strong> | Reg. No: <strong>26MCAD17</strong></p>
+
+      <div class="phase-badge-card">
+        <h4>Phase 1: Core Application Setup and Design (CLO1)</h4>
+        <p>User entity model <code>com.clothify.model.User</code> with encapsulated fields, constructors, getters/setters, and <code>com.clothify.validation.BasicStringValidator</code> handling string validation.</p>
+      </div>
+
+      <div class="phase-badge-card">
+        <h4>Phase 2: Structured Programming and Reliability (CLO2)</h4>
+        <p>Package architecture, contract interface <code>IUserService</code>, and custom exception handling with <code>InvalidUserInputException</code> and <code>AuthenticationException</code>.</p>
+      </div>
+
+      <div class="phase-badge-card">
+        <h4>Phase 3: Web Interface and Client Interaction (CLO2)</h4>
+        <p>Registration and login HTML/CSS forms, client-side regex format checks, form submission flow, and JSON user data payload serialization.</p>
+      </div>
+
+      <div class="phase-badge-card">
+        <h4>Phase 4: Server-Side Integration and Execution (CLO1, CLO2, CLO3)</h4>
+        <p>Servlets <code>LoginServlet</code>, <code>RegisterServlet</code>, <code>LogoutServlet</code>, session tracking via <code>HttpSession</code>, protected <code>dashboard.jsp</code>, and <code>AuthenticationFilter</code>.</p>
+      </div>
+
+      <div style="margin-top: 16px; text-align: center;">
+        <a href="login.html" class="btn-hero-primary" style="display: inline-block;">Open Servlets Login Form &rarr;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Footer -->
+  <footer class="main-footer">
+    <div class="footer-inner">
+      <div class="footer-meta">
+        <p>&copy; 2026 <strong>Clothify Clothes Ordering System</strong>. All rights reserved.</p>
+        <p>Candidate: <strong>GOVIND KUMAR</strong> (Reg. No: <strong>26MCAD17</strong>) &bull; Academic Project Submission</p>
+      </div>
+      <div class="footer-links">
+        <a href="login.html">Sign In (LoginServlet)</a>
+        <a href="register.html">Register (RegisterServlet)</a>
+        <a href="dashboard.jsp">Dashboard (JSP)</a>
+        <a href="admin.html" style="color: #f59e0b; font-weight: 600;">Admin Panel (26MCAD17)</a>
+        <a href="#" onclick="openPhaseModal()">Phases Guide</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Store Logic (Vanilla JavaScript) -->
+  <script>
+    // ── Product Data ──────────────────────────────────────
+    const PRODUCTS = [
+      {
+        id: 1,
+        title: "Classic Oxford Cotton Shirt",
+        section: "men",
+        category: "shirts",
+        price: 1499,
+        originalPrice: 2299,
+        rating: 4.8,
+        reviews: 142,
+        badge: "Best Seller",
+        image: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=600&q=80",
+        sizes: ["S", "M", "L", "XL"]
+      },
+      {
+        id: 2,
+        title: "Tailored Slim-Fit Italian Blazer",
+        section: "men",
+        category: "suits",
+        price: 4999,
+        originalPrice: 7999,
+        rating: 4.9,
+        reviews: 88,
+        badge: "Premium",
+        image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80",
+        sizes: ["38", "40", "42", "44"]
+      },
+      {
+        id: 3,
+        title: "Pure Silk Embroidered Anarkali Kurta",
+        section: "women",
+        category: "ethnic",
+        price: 2799,
+        originalPrice: 3999,
+        rating: 4.9,
+        reviews: 215,
+        badge: "Festive Pick",
+        image: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=600&q=80",
+        sizes: ["XS", "S", "M", "L", "XL"]
+      },
+      {
+        id: 4,
+        title: "Handcrafted Floral Chanderi Saree",
+        section: "women",
+        category: "ethnic",
+        price: 3499,
+        originalPrice: 5499,
+        rating: 4.7,
+        reviews: 96,
+        badge: "Handloom",
+        image: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80",
+        sizes: ["Free Size"]
+      },
+      {
+        id: 5,
+        title: "Casual Denim Trucker Jacket",
+        section: "men",
+        category: "denim",
+        price: 2499,
+        originalPrice: 3499,
+        rating: 4.6,
+        reviews: 110,
+        badge: "Trending",
+        image: "https://images.unsplash.com/photo-1542272604-780c96856592?auto=format&fit=crop&w=600&q=80",
+        sizes: ["M", "L", "XL"]
+      },
+      {
+        id: 6,
+        title: "Kids' Dinosaur Cotton Hoodie",
+        section: "kids",
+        category: "kids",
+        price: 999,
+        originalPrice: 1499,
+        rating: 4.9,
+        reviews: 178,
+        badge: "Kids Fav",
+        image: "https://images.unsplash.com/photo-1622290291468-a28f7a7dc6a8?auto=format&fit=crop&w=600&q=80",
+        sizes: ["4-5Y", "6-7Y", "8-9Y"]
+      },
+      {
+        id: 7,
+        title: "Elegant Chiffon Floral Maxi Dress",
+        section: "women",
+        category: "ethnic",
+        price: 2199,
+        originalPrice: 3199,
+        rating: 4.8,
+        reviews: 134,
+        badge: "Summer Hits",
+        image: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=600&q=80",
+        sizes: ["S", "M", "L"]
+      },
+      {
+        id: 8,
+        title: "Kids' Pastel Dungaree &amp; Tee Set",
+        section: "kids",
+        category: "kids",
+        price: 1199,
+        originalPrice: 1799,
+        rating: 4.7,
+        reviews: 64,
+        badge: "Cute Set",
+        image: "https://images.unsplash.com/photo-1519457431-44ccd64a579b?auto=format&fit=crop&w=600&q=80",
+        sizes: ["2-3Y", "4-5Y", "6-7Y"]
+      },
+      {
+        id: 9,
+        title: "Selvedge Slim-Fit Stretch Jeans",
+        section: "men",
+        category: "denim",
+        price: 1899,
+        originalPrice: 2899,
+        rating: 4.7,
+        reviews: 153,
+        badge: "Popular",
+        image: "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=600&q=80",
+        sizes: ["30", "32", "34", "36"]
+      },
+      {
+        id: 10,
+        title: "High-Waisted Linen Summer Trousers",
+        section: "women",
+        category: "shirts",
+        price: 1699,
+        originalPrice: 2499,
+        rating: 4.6,
+        reviews: 82,
+        badge: "Comfort Fit",
+        image: "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=600&q=80",
+        sizes: ["28", "30", "32"]
+      },
+      {
+        id: 11,
+        title: "Organic Cotton Ribbed Henley Tee",
+        section: "men",
+        category: "shirts",
+        price: 899,
+        originalPrice: 1299,
+        rating: 4.8,
+        reviews: 204,
+        badge: "Basics",
+        image: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?auto=format&fit=crop&w=600&q=80",
+        sizes: ["S", "M", "L", "XL"]
+      },
+      {
+        id: 12,
+        title: "Kids' Puffer Warm Winter Jacket",
+        section: "kids",
+        category: "kids",
+        price: 1599,
+        originalPrice: 2299,
+        rating: 4.9,
+        reviews: 91,
+        badge: "Winter Warm",
+        image: "https://images.unsplash.com/photo-1539533018447-63fcce667883?auto=format&fit=crop&w=600&q=80",
+        sizes: ["4-5Y", "6-7Y", "8-10Y"]
+      }
+    ];
+
+    // ── Application State ─────────────────────────────────
+    let cart = [];
+    let activeSectionFilter = 'all';
+    let activeCategoryFilter = 'all';
+    let currentSearchTerm = '';
+    let currentSort = 'featured';
+
+    // ── Render Products ───────────────────────────────────
+    function renderProducts() {
+      const grid = document.getElementById('productGrid');
+      grid.innerHTML = '';
+
+      let filtered = PRODUCTS.filter(p => {
+        const matchesSection = (activeSectionFilter === 'all' || p.section === activeSectionFilter);
+        const matchesCat = (activeCategoryFilter === 'all' || p.category === activeCategoryFilter);
+        const matchesSearch = (p.title.toLowerCase().includes(currentSearchTerm.toLowerCase()) ||
+                               p.badge.toLowerCase().includes(currentSearchTerm.toLowerCase()));
+        return matchesSection && matchesCat && matchesSearch;
+      });
+
+      // Sorting
+      if (currentSort === 'price-asc') {
+        filtered.sort((a, b) => a.price - b.price);
+      } else if (currentSort === 'price-desc') {
+        filtered.sort((a, b) => b.price - a.price);
+      } else if (currentSort === 'rating') {
+        filtered.sort((a, b) => b.rating - a.rating);
+      }
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; color: var(--text-muted);">
+            <div style="font-size: 40px; margin-bottom: 12px;">&#128269;</div>
+            <h3>No products found</h3>
+            <p>Try adjusting your search query or filter criteria.</p>
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(p => {
+        const discountPercent = Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100);
+        const defaultSize = p.sizes[0];
+
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <div class="product-image-wrap">
+            <img src="${p.image}" alt="${p.title}" loading="lazy">
+            <span class="product-badge">${p.badge}</span>
+            <button class="product-wish-btn" onclick="toggleWish(this)" title="Add to Wishlist">&hearts;</button>
+          </div>
+          <div class="product-details">
+            <div class="product-category">${p.section}'s Fashion</div>
+            <h3 class="product-title">${p.title}</h3>
+            <div class="product-rating">
+              &#9733; <strong>${p.rating}</strong>
+              <span class="reviews">(${p.reviews} verified reviews)</span>
+            </div>
+            <div class="product-price-row">
+              <span class="price-current">&#8377;${p.price.toLocaleString()}</span>
+              <span class="price-original">&#8377;${p.originalPrice.toLocaleString()}</span>
+              <span class="price-discount">${discountPercent}% OFF</span>
+            </div>
+            <div class="size-selector">
+              ${p.sizes.map((s, idx) => `
+                <button class="size-btn ${idx === 0 ? 'active' : ''}" onclick="selectSize(this, ${p.id})">${s}</button>
+              `).join('')}
+            </div>
+            <div class="product-actions">
+              <button class="btn-add-cart" onclick="addToCart(${p.id})">&#43; Add to Cart</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // ── Cart Operations ───────────────────────────────────
+    function addToCart(productId) {
+      const prod = PRODUCTS.find(p => p.id === productId);
+      if (!prod) return;
+
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({
+          id: prod.id,
+          title: prod.title,
+          price: prod.price,
+          image: prod.image,
+          size: prod.sizes[0],
+          quantity: 1
+        });
+      }
+
+      updateCartUI();
+      openCartDrawer();
+    }
+
+    function changeQty(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+
+      item.quantity += delta;
+      if (item.quantity <= 0) {
+        cart = cart.filter(i => i.id !== productId);
+      }
+      updateCartUI();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(i => i.id !== productId);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const countBadge = document.getElementById('cartCountBadge');
+      const itemsList = document.getElementById('cartItemsList');
+      const subtotalEl = document.getElementById('cartSubtotal');
+      const taxEl = document.getElementById('cartTax');
+      const totalEl = document.getElementById('cartTotal');
+      const checkoutTotalEl = document.getElementById('checkoutTotalAmount');
+
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      countBadge.textContent = totalItems;
+
+      if (cart.length === 0) {
+        itemsList.innerHTML = `
+          <div class="cart-empty-state">
+            <div class="cart-empty-icon">&#128722;</div>
+            <h4 style="color:#fff; margin-bottom: 6px;">Your cart is empty</h4>
+            <p style="font-size: 13px;">Add curated clothes to start shopping.</p>
+          </div>
+        `;
+        subtotalEl.textContent = '₹0';
+        taxEl.textContent = '₹0';
+        totalEl.textContent = '₹0';
+        if (checkoutTotalEl) checkoutTotalEl.textContent = '0';
+        return;
+      }
+
+      const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      const tax = Math.round(subtotal * 0.05);
+      const total = subtotal + tax;
+
+      subtotalEl.textContent = '₹' + subtotal.toLocaleString();
+      taxEl.textContent = '₹' + tax.toLocaleString();
+      totalEl.textContent = '₹' + total.toLocaleString();
+      if (checkoutTotalEl) checkoutTotalEl.textContent = total.toLocaleString();
+
+      itemsList.innerHTML = cart.map(item => `
+        <div class="cart-item">
+          <img src="${item.image}" alt="${item.title}" class="cart-item-img">
+          <div class="cart-item-info">
+            <div class="cart-item-title">${item.title}</div>
+            <div class="cart-item-size">Size: ${item.size}</div>
+            <div class="cart-item-price">&#8377;${(item.price * item.quantity).toLocaleString()}</div>
+            <div class="cart-item-controls">
+              <div class="qty-stepper">
+                <button class="qty-btn" onclick="changeQty(${item.id}, -1)">&minus;</button>
+                <span>${item.quantity}</span>
+                <button class="qty-btn" onclick="changeQty(${item.id}, 1)">&plus;</button>
+              </div>
+              <button class="cart-item-remove" onclick="removeFromCart(${item.id})">Remove</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ── Drawer Toggle ─────────────────────────────────────
+    function toggleCartDrawer() {
+      const drawer = document.getElementById('cartDrawer');
+      const overlay = document.getElementById('drawerOverlay');
+      drawer.classList.toggle('open');
+      overlay.classList.toggle('open');
+    }
+
+    function openCartDrawer() {
+      document.getElementById('cartDrawer').classList.add('open');
+      document.getElementById('drawerOverlay').classList.add('open');
+    }
+
+    // ── Filters & Search ──────────────────────────────────
+    function filterSection(sectionId, btn) {
+      activeSectionFilter = sectionId;
+      if (btn) {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      }
+      renderProducts();
+    }
+
+    function filterCategory(catId, btn) {
+      activeCategoryFilter = catId;
+      document.querySelectorAll('.pill-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProducts();
+    }
+
+    function handleSearch(query) {
+      currentSearchTerm = query.trim();
+      renderProducts();
+    }
+
+    function handleSort(sortVal) {
+      currentSort = sortVal;
+      renderProducts();
+    }
+
+    function selectSize(btn, productId) {
+      const parent = btn.parentElement;
+      parent.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const item = cart.find(i => i.id === productId);
+      if (item) {
+        item.size = btn.textContent;
+        updateCartUI();
+      }
+    }
+
+    function toggleWish(btn) {
+      btn.style.color = (btn.style.color === 'rgb(248, 113, 113)' ? '#fff' : '#f87171');
+    }
+
+    // ── Checkout Modal ────────────────────────────────────
+    function openCheckoutModal() {
+      if (cart.length === 0) {
+        alert("Your cart is empty! Please add some clothes before checking out.");
+        return;
+      }
+      toggleCartDrawer();
+      document.getElementById('checkoutModal').classList.add('open');
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkoutModal').classList.remove('open');
+    }
+
+    function handlePlaceOrder(e) {
+      e.preventDefault();
+      const orderId = "ORD-" + Math.floor(100000 + Math.random() * 900000);
+      const name = document.getElementById('custName').value;
+      const totalAmount = document.getElementById('checkoutTotalAmount').textContent;
+
+      alert("🎉 Order " + orderId + " Placed Successfully!\n\nThank you, " + name + "!\nTotal Amount: ₹" + totalAmount + "\n\n(Candidate: GOVIND KUMAR | Reg. No: 26MCAD17 - Order simulation complete)");
+      cart = [];
+      updateCartUI();
+      closeCheckoutModal();
+    }
+
+    // ── Phase Modal ───────────────────────────────────────
+    function openPhaseModal() {
+      document.getElementById('phaseModal').classList.add('open');
+    }
+
+    function closePhaseModal() {
+      document.getElementById('phaseModal').classList.remove('open');
+    }
+
+    // ── Initialize on Page Load ───────────────────────────
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProducts();
+      updateCartUI();
+    });
+  </script>
+
+</body>
+</html>

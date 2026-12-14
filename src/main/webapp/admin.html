@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel &mdash; Clothify Clothes Ordering System</title>
+  <meta name="author" content="GOVIND KUMAR">
+  <meta name="reg-no" content="26MCAD17">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background-color: #0f172a;
+      color: #f1f5f9;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .top-bar {
+      background: #020617;
+      border-bottom: 1px solid #1e293b;
+      padding: 6px 20px;
+      font-size: 12px;
+      color: #94a3b8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .top-badge {
+      background: rgba(245, 158, 11, 0.15);
+      color: #f59e0b;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-weight: 700;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+    .header {
+      background: #1e293b;
+      border-bottom: 1px solid #334155;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #f1f5f9;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      background: #f59e0b;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #0f172a;
+      font-weight: 800;
+      font-size: 18px;
+    }
+    .header-links a {
+      color: #94a3b8;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      margin-left: 18px;
+      transition: color 0.2s;
+    }
+    .header-links a:hover { color: #f59e0b; }
+    .main {
+      flex: 1;
+      max-width: 900px;
+      width: 100%;
+      margin: 36px auto;
+      padding: 0 20px;
+    }
+    .admin-card {
+      background: #1e293b;
+      border: 1px solid #f59e0b;
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+      background: linear-gradient(180deg, #1e293b 0%, #162032 100%);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid rgba(245, 158, 11, 0.3);
+      margin-bottom: 22px;
+    }
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      color: #f59e0b;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .metric-box {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 16px;
+      text-align: center;
+    }
+    .metric-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #94a3b8;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+    .metric-value {
+      font-size: 18px;
+      font-weight: 700;
+      color: #f59e0b;
+      margin-top: 4px;
+    }
+    .metric-sub {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+    .table-container {
+      border: 1px solid #334155;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin-top: 14px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      text-align: left;
+    }
+    th {
+      background: #0f172a;
+      padding: 12px 14px;
+      color: #94a3b8;
+      font-weight: 600;
+      border-bottom: 1px solid #334155;
+    }
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid #334155;
+    }
+    .actions-bar {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid #334155;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+    .btn-primary {
+      background: #f59e0b;
+      color: #0f172a;
+    }
+    .btn-primary:hover {
+      background: #d97706;
+    }
+    .btn-secondary {
+      background: #334155;
+      color: #f1f5f9;
+    }
+    .btn-secondary:hover {
+      background: #475569;
+    }
+    .footer {
+      text-align: center;
+      padding: 22px 20px;
+      border-top: 1px solid #334155;
+      color: #94a3b8;
+      font-size: 13px;
+      background: #1e293b;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Academic Metadata Bar -->
+  <div class="top-bar">
+    <div style="display: flex; align-items: center; gap: 8px;">
+      <span class="top-badge">ADMIN CONSOLE</span>
+      <span>Candidate: <strong>GOVIND KUMAR</strong> &bull; Reg. No: <strong>26MCAD17</strong></span>
+    </div>
+    <div>
+      <a href="index.html" style="color: #f59e0b; text-decoration: none; font-weight: 600;">&larr; Back to Store</a>
+    </div>
+  </div>
+
+  <!-- Header Navigation -->
+  <header class="header">
+    <a href="index.html" class="brand">
+      <div class="brand-logo">C</div>
+      <span>Clothify <span style="font-size: 14px; color: #f59e0b; font-weight: 600;">Admin Panel</span></span>
+    </a>
+    <div class="header-links">
+      <a href="index.html">Storefront</a>
+      <a href="login.html">Sign In</a>
+      <a href="register.html">Register</a>
+      <a href="dashboard.jsp" style="color: #f59e0b; font-weight: 600;">Open Dashboard &rarr;</a>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main">
+    <div class="admin-card">
+      <div class="card-header">
+        <div class="card-icon">&#128737;</div>
+        <div style="flex: 1;">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+            <h1 style="font-size: 20px; color: #fbbf24;">Administrator Management Console</h1>
+            <span style="background: rgba(245, 158, 11, 0.15); color: #f59e0b; border: 1px solid rgba(245, 158, 11, 0.4); padding: 4px 10px; border-radius: 6px; font-size: 12px; font-weight: 700; font-family: monospace;">
+              Reg. No: 26MCAD17
+            </span>
+          </div>
+          <div style="font-size: 13px; color: #94a3b8; margin-top: 3px;">
+            Clothify Apparel E-Commerce System &bull; Candidate: <strong>GOVIND KUMAR</strong> (Reg. No: <strong>26MCAD17</strong>)
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Metrics -->
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <div class="metric-label">System Administrator</div>
+          <div class="metric-value">GOVIND KUMAR</div>
+          <div class="metric-sub" style="font-family: monospace;">26MCAD17</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">User Accounts</div>
+          <div class="metric-value" style="color: #22c55e;">2 Active</div>
+          <div class="metric-sub">1 Admin, 1 Customer</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Catalog Products</div>
+          <div class="metric-value" style="color: #38bdf8;">12 Items</div>
+          <div class="metric-sub">Men, Women, Kids</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Security Filter</div>
+          <div class="metric-value" style="color: #22c55e;">Guarded</div>
+          <div class="metric-sub">AuthenticationFilter</div>
+        </div>
+      </div>
+
+      <!-- User Directory Table -->
+      <div>
+        <div style="font-size: 14px; font-weight: 700; color: #e2e8f0; margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between;">
+          <span>Registered User Accounts (Phase 2 Service Layer)</span>
+          <span style="font-size: 12px; color: #94a3b8; font-weight: normal;">Thread-Safe Concurrent Store</span>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Username</th>
+                <th>Full Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Registration / Ref ID</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="background: rgba(245, 158, 11, 0.05);">
+                <td style="font-family: monospace; color: #94a3b8;">#001</td>
+                <td style="font-weight: 600; color: #f59e0b;">govind_kumar</td>
+                <td style="font-weight: 600; color: #f1f5f9;">GOVIND KUMAR</td>
+                <td style="color: #94a3b8;">govindrazbgt2004@gmail.com</td>
+                <td><span style="background: rgba(245, 158, 11, 0.2); color: #f59e0b; padding: 3px 8px; border-radius: 4px; font-weight: 700; font-size: 11px;">ADMIN</span></td>
+                <td style="font-weight: 700; color: #f59e0b; font-family: monospace;">26MCAD17</td>
+                <td><span style="color: #22c55e; font-weight: 600;">&#9679; Active</span></td>
+              </tr>
+              <tr>
+                <td style="font-family: monospace; color: #94a3b8;">#002</td>
+                <td style="font-weight: 600; color: #e2e8f0;">aarav_sharma</td>
+                <td>Aarav Sharma</td>
+                <td style="color: #94a3b8;">aarav.sharma@example.com</td>
+                <td><span style="background: rgba(56, 189, 248, 0.15); color: #38bdf8; padding: 3px 8px; border-radius: 4px; font-weight: 700; font-size: 11px;">CUSTOMER</span></td>
+                <td style="color: #94a3b8; font-family: monospace;">CUST-98765</td>
+                <td><span style="color: #22c55e; font-weight: 600;">&#9679; Active</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Action Toolbar -->
+      <div class="actions-bar">
+        <a href="dashboard.jsp" class="btn btn-primary">
+          &#128274; Enter Protected Session Dashboard
+        </a>
+        <a href="index.html" class="btn btn-secondary">
+          &#128722; Return to Storefront Catalog
+        </a>
+        <a href="login.html" class="btn btn-secondary">
+          &#128272; Sign In with Admin Credentials
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div><strong>Clothify</strong> &mdash; Clothes Ordering System &bull; Advanced Java Programming</div>
+    <div style="margin-top: 4px; font-size: 12px; color: #64748b;">
+      Candidate: <strong style="color: #f1f5f9;">GOVIND KUMAR</strong> &nbsp;|&nbsp; Reg. No: <strong style="color: #f59e0b;">26MCAD17</strong> &nbsp;|&nbsp; Academic Year: 2026
+    </div>
+  </footer>
+
+</body>
+</html>

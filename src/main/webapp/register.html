@@ -1,0 +1,588 @@
+<!--
+  ============================================================
+  Clothify - User Registration Page
+  ============================================================
+  Phase 3 Requirements Covered:
+    1. HTML Form  — Registration form with POST action to "register"
+    2. CSS        — Fully styled dark-theme UI, responsive layout
+    3. JavaScript — Client-side validation (regex for username,
+                    email, phone), required-field checks,
+                    password length enforcement
+    4. JSON       — On successful validation, a JSON preview of
+                    the user data payload is displayed before
+                    submission (represents user data as JSON)
+  ============================================================
+  Candidate : GOVIND KUMAR
+  Reg. No   : 26MCAD17
+  ============================================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register — Clothify</title>
+    <style>
+        /* ── Reset & Base ──────────────────────────────────── */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0f172a;
+            color: #f1f5f9;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+            line-height: 1.6;
+        }
+
+        /* ── Card ──────────────────────────────────────────── */
+        .card {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            width: 100%;
+            max-width: 440px;
+            padding: 40px 36px 32px;
+        }
+
+        /* ── Branding ──────────────────────────────────────── */
+        .brand {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 52px;
+            height: 52px;
+            background-color: #f59e0b;
+            color: #0f172a;
+            font-size: 26px;
+            font-weight: 800;
+            border-radius: 14px;
+            margin-bottom: 12px;
+        }
+
+        .brand-title {
+            font-size: 26px;
+            font-weight: 700;
+            color: #f1f5f9;
+            letter-spacing: -0.5px;
+        }
+
+        .brand-subtitle {
+            font-size: 14px;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        /* ── Alert Banner ──────────────────────────────────── */
+        .alert {
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            margin-bottom: 20px;
+            display: none;
+            text-align: center;
+            line-height: 1.5;
+        }
+
+        .alert-error {
+            background-color: rgba(248, 113, 113, 0.12);
+            border: 1px solid rgba(248, 113, 113, 0.3);
+            color: #f87171;
+        }
+
+        .alert-success {
+            background-color: rgba(52, 211, 153, 0.12);
+            border: 1px solid rgba(52, 211, 153, 0.3);
+            color: #34d399;
+        }
+
+        /* ── Form Layout ───────────────────────────────────── */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #f1f5f9;
+            margin-bottom: 6px;
+        }
+
+        .form-group label .optional {
+            font-weight: 400;
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 14px;
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            color: #f1f5f9;
+            font-size: 15px;
+            outline: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .form-group input::placeholder {
+            color: #64748b;
+        }
+
+        .form-group input:focus {
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.15);
+        }
+
+        .form-group input.input-error {
+            border-color: #f87171;
+            box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.15);
+        }
+
+        .error-text {
+            font-size: 12px;
+            color: #f87171;
+            margin-top: 5px;
+            display: none;
+        }
+
+        /* ── Submit Button ─────────────────────────────────── */
+        .btn-submit {
+            width: 100%;
+            padding: 13px;
+            background-color: #f59e0b;
+            color: #0f172a;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            margin-top: 6px;
+        }
+
+        .btn-submit:hover {
+            background-color: #d97706;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+
+        /* ── Links ─────────────────────────────────────────── */
+        .login-link {
+            text-align: center;
+            margin-top: 22px;
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        .login-link a {
+            color: #f59e0b;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-link a:hover {
+            color: #d97706;
+            text-decoration: underline;
+        }
+
+        /* ── JSON Preview Modal ────────────────────────────── */
+        .json-overlay {
+            position: fixed;
+            inset: 0;
+            background-color: rgba(0, 0, 0, 0.65);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .json-overlay.active {
+            display: flex;
+        }
+
+        .json-box {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 14px;
+            padding: 28px;
+            width: 100%;
+            max-width: 460px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+        }
+
+        .json-box h3 {
+            font-size: 17px;
+            font-weight: 700;
+            color: #f59e0b;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+
+        .json-box pre {
+            background-color: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 16px;
+            font-size: 13px;
+            color: #34d399;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            max-height: 280px;
+            overflow-y: auto;
+            margin-bottom: 18px;
+            font-family: 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+        }
+
+        .json-btn-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        .json-btn-group button {
+            flex: 1;
+            padding: 11px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.2s ease;
+        }
+
+        .btn-confirm {
+            background-color: #f59e0b;
+            color: #0f172a;
+        }
+
+        .btn-confirm:hover {
+            background-color: #d97706;
+        }
+
+        .btn-cancel {
+            background-color: #334155;
+            color: #f1f5f9;
+        }
+
+        .btn-cancel:hover {
+            background-color: #475569;
+        }
+
+        /* ── Footer ────────────────────────────────────────── */
+        .footer {
+            margin-top: 28px;
+            text-align: center;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .footer span {
+            color: #94a3b8;
+        }
+
+        /* ── Responsive ────────────────────────────────────── */
+        @media (max-width: 480px) {
+            .card {
+                padding: 28px 20px 24px;
+            }
+
+            .brand-badge {
+                width: 44px;
+                height: 44px;
+                font-size: 22px;
+                border-radius: 12px;
+            }
+
+            .brand-title {
+                font-size: 22px;
+            }
+
+            .json-box {
+                padding: 20px;
+            }
+
+            .json-btn-group {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ── Registration Card ────────────────────────────── -->
+    <div class="card">
+        <div style="text-align: center; margin-bottom: 16px;">
+            <a href="index.html" style="color: #f59e0b; font-size: 13px; font-weight: 600; text-decoration: none;">&larr; Back to Storefront</a>
+        </div>
+
+        <!-- Branding -->
+        <div class="brand">
+            <div class="brand-badge">C</div>
+            <div class="brand-title">Clothify</div>
+            <div class="brand-subtitle">Create your account</div>
+        </div>
+
+        <!-- Alert Banner (populated via URL params or JS) -->
+        <div id="alertBox" class="alert"></div>
+
+        <!-- Registration Form -->
+        <form id="registerForm" action="register" method="POST" novalidate>
+            <!-- Username -->
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username"
+                       placeholder="e.g. govind_kumar" autocomplete="username" />
+                <div class="error-text" id="usernameError"></div>
+            </div>
+
+            <!-- Full Name -->
+            <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" name="fullName"
+                       placeholder="e.g. Govind Kumar" autocomplete="name" />
+                <div class="error-text" id="fullNameError"></div>
+            </div>
+
+            <!-- Email -->
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email"
+                       placeholder="you@example.com" autocomplete="email" />
+                <div class="error-text" id="emailError"></div>
+            </div>
+
+            <!-- Phone (optional) -->
+            <div class="form-group">
+                <label for="phone">Phone <span class="optional">(optional)</span></label>
+                <input type="tel" id="phone" name="phone"
+                       placeholder="10-digit mobile number" autocomplete="tel" />
+                <div class="error-text" id="phoneError"></div>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password"
+                       placeholder="Min. 6 characters" autocomplete="new-password" />
+                <div class="error-text" id="passwordError"></div>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn-submit">Create Account</button>
+        </form>
+
+        <!-- Login Link -->
+        <div class="login-link">
+            Already have an account? <a href="login.html">Sign in</a>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        Candidate: <span>GOVIND KUMAR</span> &nbsp;|&nbsp; Reg. No: <span>26MCAD17</span>
+    </div>
+
+    <!-- ── JSON Preview Overlay ─────────────────────────── -->
+    <div class="json-overlay" id="jsonOverlay">
+        <div class="json-box">
+            <h3>&#128230; User Data Payload (JSON)</h3>
+            <pre id="jsonPreview"></pre>
+            <div class="json-btn-group">
+                <button class="btn-confirm" id="btnConfirm">Confirm &amp; Register</button>
+                <button class="btn-cancel" id="btnCancel">Edit</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ── JavaScript: Validation & JSON Preview ────────── -->
+    <script>
+        (function () {
+            'use strict';
+
+            /* ── Element References ─────────────────────── */
+            var form         = document.getElementById('registerForm');
+            var alertBox     = document.getElementById('alertBox');
+            var jsonOverlay  = document.getElementById('jsonOverlay');
+            var jsonPreview  = document.getElementById('jsonPreview');
+            var btnConfirm   = document.getElementById('btnConfirm');
+            var btnCancel    = document.getElementById('btnCancel');
+
+            var fields = {
+                username: { el: document.getElementById('username'), err: document.getElementById('usernameError') },
+                fullName: { el: document.getElementById('fullName'), err: document.getElementById('fullNameError') },
+                email:    { el: document.getElementById('email'),    err: document.getElementById('emailError')    },
+                phone:    { el: document.getElementById('phone'),    err: document.getElementById('phoneError')    },
+                password: { el: document.getElementById('password'), err: document.getElementById('passwordError') }
+            };
+
+            /* ── Regex Patterns ─────────────────────────── */
+            var REGEX_USERNAME = /^[a-zA-Z0-9_]{3,20}$/;
+            var REGEX_EMAIL    = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            var REGEX_PHONE    = /^[6-9]\d{9}$/;
+
+            /* ── Show URL-param Feedback ────────────────── */
+            (function showUrlAlert() {
+                var params = new URLSearchParams(window.location.search);
+                var error   = params.get('error');
+                var success = params.get('success');
+
+                if (error) {
+                    alertBox.textContent = decodeURIComponent(error);
+                    alertBox.className   = 'alert alert-error';
+                    alertBox.style.display = 'block';
+                } else if (success) {
+                    alertBox.textContent = decodeURIComponent(success);
+                    alertBox.className   = 'alert alert-success';
+                    alertBox.style.display = 'block';
+                }
+            })();
+
+            /* ── Helper: show / clear field error ───────── */
+            function showError(field, message) {
+                field.el.classList.add('input-error');
+                field.err.textContent   = message;
+                field.err.style.display = 'block';
+            }
+
+            function clearError(field) {
+                field.el.classList.remove('input-error');
+                field.err.textContent   = '';
+                field.err.style.display = 'none';
+            }
+
+            function clearAllErrors() {
+                for (var key in fields) {
+                    if (fields.hasOwnProperty(key)) clearError(fields[key]);
+                }
+            }
+
+            /* ── Clear individual error on input ────────── */
+            for (var key in fields) {
+                if (fields.hasOwnProperty(key)) {
+                    (function (f) {
+                        f.el.addEventListener('input', function () { clearError(f); });
+                    })(fields[key]);
+                }
+            }
+
+            /* ── Validate All Fields ────────────────────── */
+            function validate() {
+                clearAllErrors();
+                var valid = true;
+
+                // Username: required, 3-20 chars, alphanumeric + underscore
+                var username = fields.username.el.value.trim();
+                if (!username) {
+                    showError(fields.username, 'Username is required.');
+                    valid = false;
+                } else if (!REGEX_USERNAME.test(username)) {
+                    showError(fields.username, 'Must be 3-20 characters: letters, numbers, or underscores.');
+                    valid = false;
+                }
+
+                // Full Name: required
+                var fullName = fields.fullName.el.value.trim();
+                if (!fullName) {
+                    showError(fields.fullName, 'Full name is required.');
+                    valid = false;
+                }
+
+                // Email: required, valid format
+                var email = fields.email.el.value.trim();
+                if (!email) {
+                    showError(fields.email, 'Email is required.');
+                    valid = false;
+                } else if (!REGEX_EMAIL.test(email)) {
+                    showError(fields.email, 'Please enter a valid email address.');
+                    valid = false;
+                }
+
+                // Phone: optional, but if given must be 10-digit Indian number
+                var phone = fields.phone.el.value.trim();
+                if (phone && !REGEX_PHONE.test(phone)) {
+                    showError(fields.phone, 'Enter a valid 10-digit Indian mobile number (starts with 6-9).');
+                    valid = false;
+                }
+
+                // Password: required, min 6 chars
+                var password = fields.password.el.value;
+                if (!password) {
+                    showError(fields.password, 'Password is required.');
+                    valid = false;
+                } else if (password.length < 6) {
+                    showError(fields.password, 'Password must be at least 6 characters.');
+                    valid = false;
+                }
+
+                return valid;
+            }
+
+            /* ── Build JSON Payload ─────────────────────── */
+            function buildPayload() {
+                var payload = {
+                    username: fields.username.el.value.trim(),
+                    fullName: fields.fullName.el.value.trim(),
+                    email:    fields.email.el.value.trim(),
+                    phone:    fields.phone.el.value.trim() || null,
+                    password: '••••••'   // masked for preview
+                };
+                return payload;
+            }
+
+            /* ── Form Submit Handler ────────────────────── */
+            form.addEventListener('submit', function (e) {
+                e.preventDefault();
+
+                if (!validate()) return;
+
+                // Phase 3: Show JSON preview before submitting
+                var payload = buildPayload();
+                jsonPreview.textContent = JSON.stringify(payload, null, 4);
+                jsonOverlay.classList.add('active');
+            });
+
+            /* ── JSON Overlay: Confirm → actual submit ──── */
+            btnConfirm.addEventListener('click', function () {
+                jsonOverlay.classList.remove('active');
+                // Remove novalidate-intercept and submit natively
+                form.removeEventListener('submit', arguments.callee);
+                form.submit();
+            });
+
+            /* ── JSON Overlay: Cancel → back to form ────── */
+            btnCancel.addEventListener('click', function () {
+                jsonOverlay.classList.remove('active');
+            });
+
+            /* ── Close overlay on backdrop click ────────── */
+            jsonOverlay.addEventListener('click', function (e) {
+                if (e.target === jsonOverlay) {
+                    jsonOverlay.classList.remove('active');
+                }
+            });
+
+        })();
+    </script>
+</body>
+</html>
